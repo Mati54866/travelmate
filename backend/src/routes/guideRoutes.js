@@ -18,13 +18,15 @@ import {
 
 const router = express.Router();
 
+// Specific named routes MUST come before /:id wildcard or Express treats
+// the path segment (e.g. "profile", "availability") as the id param.
 router.get("/", getGuides);
 router.get("/profile/me", protect, authorize("guide"), getMyGuideProfile);
-router.get("/:id", getGuideById);
-router.get("/:id/tours", getGuideTours);
-router.get("/:id/reviews", getGuideReviews);
 router.post("/profile", protect, authorize("guide"), createGuideProfileValidator, validate, createGuideProfile);
 router.put("/profile", protect, authorize("guide"), updateGuideProfileValidator, validate, updateGuideProfile);
 router.put("/availability", protect, authorize("guide"), toggleAvailability);
+router.get("/:id", getGuideById);
+router.get("/:id/tours", getGuideTours);
+router.get("/:id/reviews", getGuideReviews);
 
 export default router;

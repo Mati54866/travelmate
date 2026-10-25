@@ -55,6 +55,31 @@ export const register = async (req, res) => {
     avatar: getDefaultAvatarForGender(gender || "male"),
   });
 
+  // Await email BEFORE sending response — on Vercel serverless the function is
+  // killed the moment res.json() is called, so fire-and-forget never completes.
+  await sendEmail({
+    to: email,
+    subject: "Welcome to TravelMate! 🌍",
+    html: `
+      <div style="font-family:sans-serif;max-width:560px;margin:0 auto;background:#0f172a;color:#fff;border-radius:12px;overflow:hidden">
+        <div style="background:#75d780;padding:24px 32px">
+          <h1 style="margin:0;font-size:24px;color:#0f172a">Welcome to TravelMate! 🌍</h1>
+        </div>
+        <div style="padding:32px">
+          <p style="font-size:16px;margin-top:0">Hi <strong>${name}</strong>,</p>
+          <p style="color:#94a3b8">Your account has been created successfully. You joined as a <strong style="color:#75d780">${(role || "traveler") === "guide" ? "Guide" : "Traveler"}</strong>.</p>
+          <p style="color:#94a3b8">Start exploring guides and tours tailored just for you.</p>
+          <a href="${process.env.CLIENT_URL}" style="display:inline-block;margin-top:16px;padding:12px 24px;background:#75d780;color:#0f172a;font-weight:700;border-radius:8px;text-decoration:none">Go to TravelMate</a>
+        </div>
+        <div style="padding:16px 32px;border-top:1px solid #1e293b;color:#475569;font-size:12px">
+          You received this email because you signed up at TravelMate.
+        </div>
+      </div>
+    `,
+  }).catch((err) => {
+    console.error(`[Auth] Registration email failed to ${email}:`, err.message);
+  });
+
   return respondWithAuth(res, user, 201);
 };
 
@@ -107,19 +132,51 @@ export const googleLogin = async (req, res) => {
       gender: gender || "male",
       role,
     });
-  } else if (!user.googleId) {
-    user.googleId = sub;
-    if (!user.avatar && picture) {
-      user.avatar = picture;
+
+    console.log(`[Auth] New user registered via Google: ${email}`);
+
+    // Await email BEFORE sending response — on Vercel serverless the function is
+    // killed the moment res.json() is called, so fire-and-forget never completes.
+    await sendEmail({
+      to: email,
+      subject: "Welcome to TravelMate! 🌍",
+      html: `
+        <div style="font-family:sans-serif;max-width:560px;margin:0 auto;background:#0f172a;color:#fff;border-radius:12px;overflow:hidden">
+          <div style="background:#75d780;padding:24px 32px">
+            <h1 style="margin:0;font-size:24px;color:#0f172a">Welcome to TravelMate! 🌍</h1>
+          </div>
+          <div style="padding:32px">
+            <p style="font-size:16px;margin-top:0">Hi <strong>${name}</strong>,</p>
+            <p style="color:#94a3b8">Your account has been created successfully via Google. You joined as a <strong style="color:#75d780">${role === "guide" ? "Guide" : "Traveler"}</strong>.</p>
+            <p style="color:#94a3b8">Start exploring guides and tours tailored just for you.</p>
+            <a href="${process.env.CLIENT_URL}" style="display:inline-block;margin-top:16px;padding:12px 24px;background:#75d780;color:#0f172a;font-weight:700;border-radius:8px;text-decoration:none">Go to TravelMate</a>
+          </div>
+          <div style="padding:16px 32px;border-top:1px solid #1e293b;color:#475569;font-size:12px">
+            You received this email because you signed up at TravelMate.
+          </div>
+        </div>
+      `,
+    }).catch((err) => {
+      console.error(`[Auth] Google welcome email failed to ${email}:`, err.message);
+    });
+
+  } else {
+    console.log(`[Auth] Existing user signed in via Google: ${email} (no welcome email triggered)`);
+    if (!user.googleId) {
+      user.googleId = sub;
+      if (!user.avatar && picture) {
+        user.avatar = picture;
+      }
+      if (!user.gender && gender) {
+        user.gender = gender;
+      }
+      await user.save();
     }
-    if (!user.gender && gender) {
-      user.gender = gender;
-    }
-    await user.save();
   }
 
   return respondWithAuth(res, user);
 };
+
 
 
 export const getCurrentUser = async (req, res) => {

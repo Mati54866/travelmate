@@ -15,6 +15,7 @@ import guideRoutes from "./routes/guideRoutes.js";
 import reviewRoutes from "./routes/reviewRoutes.js";
 import tourRoutes from "./routes/tourRoutes.js";
 import uploadRoutes from "./routes/uploadRoutes.js";
+import connectDB from "./config/db.js";
 import { notFound, errorHandler } from "./middleware/errorMiddleware.js";
 
 const app = express();
@@ -60,7 +61,10 @@ app.use(cors(corsOptions));
 app.options("*", cors(corsOptions));
 
 // Security Middleware
-app.use(helmet());
+// crossOriginOpenerPolicy must be relaxed to allow Google OAuth popup → postMessage
+app.use(helmet({
+  crossOriginOpenerPolicy: { policy: "same-origin-allow-popups" },
+}));
 app.use(
   rateLimit({
     windowMs: 15 * 60 * 1000,
@@ -76,6 +80,24 @@ app.use(mongoSanitize());
 app.use(xssClean());
 app.use(hpp());
 app.use(morgan("dev"));
+
+// Ensure DB is connected before processing API requests
+app.use(async (req, res, next) => {
+  if (req.path === "/" || req.path === "/api/health") {
+    return next();
+  }
+
+  try {
+    await connectDB();
+    return next();
+  } catch (error) {
+    console.error("Database connection failed:", error.message);
+    return res.status(503).json({
+      success: false,
+      message: "Database unavailable, please try again.",
+    });
+  }
+});
 
 
 app.get('/', (req, res) => {

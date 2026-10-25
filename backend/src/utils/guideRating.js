@@ -1,3 +1,4 @@
+import mongoose from "mongoose";
 import GuideProfile from "../models/GuideProfile.js";
 import Review from "../models/Review.js";
 
@@ -5,7 +6,8 @@ const syncGuideRating = async (guideId) => {
   const stats = await Review.aggregate([
     {
       $match: {
-        guideId
+        // Must cast to ObjectId — aggregate bypasses Mongoose casting
+        guideId: new mongoose.Types.ObjectId(String(guideId))
       }
     },
     {
@@ -17,15 +19,12 @@ const syncGuideRating = async (guideId) => {
     }
   ]);
 
-  const nextValues =
-    stats[0] || {
-      avgRating: 0,
-      totalReviews: 0
-    };
+  const avgRating = stats[0]?.avgRating ?? 0;
+  const totalReviews = stats[0]?.totalReviews ?? 0;
 
   await GuideProfile.findByIdAndUpdate(guideId, {
-    rating: Number(nextValues.avgRating.toFixed ? nextValues.avgRating.toFixed(1) : 0),
-    totalReviews: nextValues.totalReviews
+    rating: Number(avgRating.toFixed(1)),
+    totalReviews
   });
 };
 

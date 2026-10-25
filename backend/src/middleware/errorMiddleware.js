@@ -3,15 +3,15 @@ export const notFound = (req, res) => {
 };
 
 export const errorHandler = (err, req, res, next) => {
-  const statusCode = res.statusCode && res.statusCode !== 200 ? res.statusCode : 500;
+  const statusCode = res.statusCode !== 200 ? res.statusCode : 500;
   let message = err.message || "Server error";
 
   if (err.code === 11000) {
-    const field = Object.keys(err.keyValue)[0];
+    const field = err.keyValue ? Object.keys(err.keyValue)[0] : "Field";
     message = `${field} already exists`;
   }
 
-  if (err.name === "ValidationError") {
+  if (err.name === "ValidationError" && err.errors) {
     message = Object.values(err.errors)
       .map((item) => item.message)
       .join(", ");
