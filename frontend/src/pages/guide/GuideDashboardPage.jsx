@@ -62,20 +62,22 @@ const statTones = {
 
 const StatTile = ({ icon: Icon, label, value, hint, tone }) => (
   <article
-    className={`${panelClass} p-5 transition-all duration-300 hover:shadow-[0_12px_24px_-8px_rgba(0,0,0,0.5)]`}
+    className={`min-w-0 ${panelClass} p-3.5 sm:p-5 transition-all duration-300 hover:shadow-[0_12px_24px_-8px_rgba(0,0,0,0.5)]`}
   >
-    <div className="flex items-start justify-between gap-3">
-      <div>
-        <p className="text-[10px] uppercase tracking-[0.26em] text-white/50">
+    <div className="flex items-start justify-between gap-2 sm:gap-3">
+      <div className="min-w-0 flex-1">
+        <p className="text-[10px] uppercase tracking-[0.12em] text-white/50 sm:tracking-[0.26em]">
           {label}
         </p>
-        <p className="mt-2 text-[28px] font-semibold leading-none text-white">
+        <p className="mt-2 truncate text-xl font-semibold leading-none text-white sm:text-[28px]">
           {value}
         </p>
-        <p className="mt-2 text-xs text-white/40">{hint}</p>
+        <p className="mt-1.5 text-[11px] text-white/40 sm:mt-2 sm:text-xs">
+          {hint}
+        </p>
       </div>
       <div
-        className={`flex h-9 w-9 items-center justify-center rounded-xl ${statTones[tone]}`}
+        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl sm:h-9 sm:w-9 ${statTones[tone]}`}
       >
         <Icon className="h-4 w-4" />
       </div>
@@ -280,9 +282,9 @@ const BookingsOverviewChart = ({ bookings = [] }) => {
 
   return (
     <article
-      className={`${panelClass} p-5 transition-all duration-300 hover:shadow-[0_12px_24px_-8px_rgba(0,0,0,0.5)]`}
+      className={`min-w-0 ${panelClass} p-4 sm:p-5 transition-all duration-300 hover:shadow-[0_12px_24px_-8px_rgba(0,0,0,0.5)]`}
     >
-      <div className="flex items-start justify-between">
+      <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-[10px] uppercase tracking-[0.26em] text-white/50">
             Bookings Overview
@@ -678,14 +680,14 @@ const GuideDashboardPage = () => {
           </>
         )}
 
-        <main className="flex-1 min-w-0 bg-[#071120] px-4 py-6 md:px-6 xl:px-8">
-          <div className="grid gap-6 xl:grid-cols-[minmax(0,2fr)_340px]">
+        <main className="flex-1 min-w-0 bg-[#071120] px-3 py-5 sm:px-4 md:px-6 xl:px-8">
+          <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,2fr)_340px]">
             <section
               id="dashboard-section"
               ref={(element) => {
                 sectionRefs.current.dashboard = element;
               }}
-              className="space-y-6"
+              className="min-w-0 space-y-6"
             >
               <div className="flex flex-col gap-4 pb-6">
                 <div>
@@ -765,7 +767,7 @@ const GuideDashboardPage = () => {
                 </div>
               </div>
               {/* Stats Grid */}
-              <div className="grid gap-4 grid-cols-2 md:grid-cols-2 2xl:grid-cols-4">
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-4 2xl:grid-cols-4">
                 <StatTile
                   icon={Compass}
                   label="Active Tours"
@@ -797,13 +799,13 @@ const GuideDashboardPage = () => {
               </div>
 
               {/* Earnings & Overview Row */}
-              <div className="grid gap-6 lg:grid-cols-[minmax(0,1.15fr)_340px]">
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.15fr)_340px]">
                 <div
                   id="earnings-section"
                   ref={(element) => {
                     sectionRefs.current.earnings = element;
                   }}
-                  className={`${panelClass} p-5 transition-all duration-300 hover:shadow-[0_12px_28px_-8px_rgba(0,0,0,0.5)] ${
+                  className={`min-w-0 ${panelClass} p-4 sm:p-5 transition-all duration-300 hover:shadow-[0_12px_28px_-8px_rgba(0,0,0,0.5)] ${
                     activeSection === "earnings"
                       ? "ring-1 ring-[#75d780]/30"
                       : ""
@@ -842,7 +844,7 @@ const GuideDashboardPage = () => {
                   ref={(element) => {
                     sectionRefs.current.overview = element;
                   }}
-                  className={`${panelClass} p-5 transition-all duration-300 hover:shadow-[0_12px_28px_-8px_rgba(0,0,0,0.5)] ${
+                  className={`min-w-0 ${panelClass} p-4 sm:p-5 transition-all duration-300 hover:shadow-[0_12px_28px_-8px_rgba(0,0,0,0.5)] ${
                     activeSection === "overview"
                       ? "ring-1 ring-[#75d780]/30"
                       : ""
@@ -905,13 +907,13 @@ const GuideDashboardPage = () => {
               </div>
 
               {/* Recent Bookings & Upcoming Booking Row */}
-              <div className="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
                 <div
                   id="bookings-section"
                   ref={(element) => {
                     sectionRefs.current.bookings = element;
                   }}
-                  className={`${panelClass} p-5 transition-all duration-300 hover:shadow-[0_12px_28px_-8px_rgba(0,0,0,0.5)] ${
+                  className={`min-w-0 ${panelClass} p-4 sm:p-5 transition-all duration-300 hover:shadow-[0_12px_28px_-8px_rgba(0,0,0,0.5)] ${
                     activeSection === "bookings"
                       ? "ring-1 ring-[#75d780]/30"
                       : ""
@@ -972,7 +974,7 @@ const GuideDashboardPage = () => {
                 </div>
 
                 <div
-                  className={`${panelClass} p-5 transition-all duration-300 hover:shadow-[0_12px_28px_-8px_rgba(0,0,0,0.5)]`}
+                  className={`min-w-0 ${panelClass} p-4 sm:p-5 transition-all duration-300 hover:shadow-[0_12px_28px_-8px_rgba(0,0,0,0.5)]`}
                 >
                   <div className="flex items-center justify-between gap-4">
                     <div>
@@ -1027,9 +1029,9 @@ const GuideDashboardPage = () => {
               </div>
 
               {/* Your Tours - quick access to guide's own tours (show up to 3) */}
-              <div className={`${panelClass} p-5 transition-all duration-300`}>
+              <div className={`min-w-0 ${panelClass} p-4 sm:p-5 transition-all duration-300`}>
                 <div className="flex items-center justify-between gap-4 mb-4">
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-[10px] uppercase tracking-[0.26em] text-white/50">
                       Your Tours
                     </p>
@@ -1040,13 +1042,13 @@ const GuideDashboardPage = () => {
                   </div>
                   <Link
                     to="/guide/tours"
-                    className="text-sm font-medium text-[#75d780] hover:text-[#8ceb97]"
+                    className="shrink-0 text-sm font-medium text-[#75d780] hover:text-[#8ceb97]"
                   >
                     Manage all
                   </Link>
                 </div>
 
-                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
                   {displayTours.map((item, idx) => {
                     if (item?._placeholder === "tip") {
                       return (
@@ -1141,14 +1143,14 @@ const GuideDashboardPage = () => {
             </section>
 
             {/* Right Sidebar - Streamlined without duplicate profile card */}
-            <aside className="space-y-6">
+            <aside className="min-w-0 space-y-6">
               <BookingsOverviewChart bookings={bookings} />
               <div
                 id="performance-section"
                 ref={(element) => {
                   sectionRefs.current.performance = element;
                 }}
-                className={`${panelClass} p-5 transition-all duration-300 hover:shadow-[0_12px_28px_-8px_rgba(0,0,0,0.5)] ${
+                className={`min-w-0 ${panelClass} p-4 sm:p-5 transition-all duration-300 hover:shadow-[0_12px_28px_-8px_rgba(0,0,0,0.5)] ${
                   activeSection === "performance"
                     ? "ring-1 ring-[#75d780]/30"
                     : ""
@@ -1214,7 +1216,7 @@ const GuideDashboardPage = () => {
                 ref={(element) => {
                   sectionRefs.current.actions = element;
                 }}
-                className={`${panelClass} p-5 transition-all duration-300 hover:shadow-[0_12px_28px_-8px_rgba(0,0,0,0.5)] ${
+                className={`min-w-0 ${panelClass} p-4 sm:p-5 transition-all duration-300 hover:shadow-[0_12px_28px_-8px_rgba(0,0,0,0.5)] ${
                   activeSection === "actions" ? "ring-1 ring-[#75d780]/30" : ""
                 }`}
               >

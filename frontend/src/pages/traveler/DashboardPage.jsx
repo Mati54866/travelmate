@@ -57,15 +57,15 @@ const miniStatStyles = {
 };
 
 const MiniStat = ({ icon: Icon, label, value, tone }) => (
-  <div className="rounded-2xl bg-[#0d182d] px-4 py-3">
-    <div className="flex items-center gap-3">
+  <div className="min-w-0 rounded-2xl bg-[#0d182d] px-3 py-2.5 sm:px-4 sm:py-3">
+    <div className="flex items-center gap-2.5 sm:gap-3">
       <div
-        className={`flex h-9 w-9 items-center justify-center rounded-xl ${miniStatStyles[tone]}`}
+        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl sm:h-9 sm:w-9 ${miniStatStyles[tone]}`}
       >
         <Icon className="h-4 w-4" />
       </div>
-      <div>
-        <p className="text-[11px] uppercase tracking-[0.2em] text-white/35">
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-[10px] uppercase tracking-[0.12em] text-white/35 sm:text-[11px] sm:tracking-[0.2em]">
           {label}
         </p>
         <p className="mt-1 text-lg font-semibold text-white">{value}</p>
@@ -303,7 +303,7 @@ const DashboardPage = () => {
           <Menu className="h-5 w-5" />
         </button>
       </div>
-      <div className="grid xl:grid-cols-[220px_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 xl:grid-cols-[220px_minmax(0,1fr)]">
         <aside className="hidden border-r border-white/6 bg-[#07101d] px-4 py-5 xl:block">
           <div className="flex items-center gap-3 rounded-2xl bg-white/[0.03] px-3 py-3">
             <BrandMark className="h-10 w-10" />
@@ -476,13 +476,13 @@ const DashboardPage = () => {
           </>
         ) : null}
 
-        <main className="bg-[#091325] px-4 py-5 md:px-6 xl:px-7">
+        <main className="min-w-0 bg-[#091325] px-3 py-5 sm:px-4 md:px-6 xl:px-7">
           <div className="flex items-center justify-between gap-4">
-            <div>
+            <div className="min-w-0">
               <p className="text-sm text-white/42">
                 Welcome back, {user?.name?.split(" ")[0] || "Traveler"}.
               </p>
-              <h1 className="mt-1 text-3xl font-semibold text-white">
+              <h1 className="mt-1 text-2xl font-semibold text-white sm:text-3xl">
                 Traveler Dashboard
               </h1>
             </div>
@@ -510,8 +510,8 @@ const DashboardPage = () => {
                     : ""
                 }`}
               >
-                <div className="grid min-h-[240px] lg:grid-cols-[0.9fr_1.1fr]">
-                  <div className="p-5 sm:p-6">
+                <div className="grid min-h-[240px] grid-cols-1 lg:grid-cols-[0.9fr_1.1fr]">
+                  <div className="min-w-0 p-4 sm:p-6">
                     <p className="text-[10px] uppercase tracking-[0.24em] text-[#75d780]">
                       Upcoming Trip
                     </p>
@@ -587,7 +587,7 @@ const DashboardPage = () => {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-3 md:grid-cols-4">
                 <MiniStat
                   icon={Plane}
                   label="Upcoming"
@@ -614,24 +614,24 @@ const DashboardPage = () => {
                 />
               </div>
 
-              <div className="grid gap-4 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)]">
+              <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)]">
                 <div
                   ref={(element) => {
                     sectionRefs.current.bookings = element;
                   }}
-                  className={`${shellCard} p-5 ${
+                  className={`min-w-0 ${shellCard} p-4 sm:p-5 ${
                     activeSection === "bookings"
                       ? "ring-1 ring-[#75d780]/30"
                       : ""
                   }`}
                 >
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-2">
                     <h3 className="text-sm font-semibold text-white">
                       My Bookings
                     </h3>
                     <Link
                       to="/guides"
-                      className="text-xs font-medium text-[#75d780]"
+                      className="shrink-0 text-xs font-medium text-[#75d780]"
                     >
                       Browse All
                     </Link>
@@ -650,22 +650,22 @@ const DashboardPage = () => {
                               "/assets/feturedTour.avif"
                             }
                             alt={booking.tourId?.title || "Booked tour"}
-                            className="h-16 w-16 rounded-xl object-cover"
+                            className="h-14 w-14 shrink-0 rounded-xl object-cover sm:h-16 sm:w-16"
                           />
                           <div className="min-w-0 flex-1">
                             <h4 className="truncate text-sm font-medium text-white">
                               {booking.tourId?.title || "Booked tour"}
                             </h4>
-                            <p className="mt-1 text-xs text-white/40">
+                            <p className="mt-1 truncate text-xs text-white/40">
                               {booking.guideId?.userId?.name || "Guide"} |{" "}
                               {formatDate(booking.bookingDate)}
                             </p>
-                            <p className="mt-1 text-xs text-white/28">
+                            <p className="mt-1 truncate text-xs text-white/28">
                               {booking.tourId?.meetingPoint ||
                                 "Meeting point pending"}
                             </p>
                           </div>
-                          <div className="text-right">
+                          <div className="shrink-0 text-right">
                             <p className="text-sm font-semibold text-white">
                               {formatCurrency(booking.totalPrice)}
                             </p>
@@ -684,8 +684,8 @@ const DashboardPage = () => {
                   </div>
                 </div>
 
-                <div className="grid gap-4">
-                  <div className={`${shellCard} p-5`}>
+                <div className="grid min-w-0 gap-4">
+                  <div className={`min-w-0 ${shellCard} p-4 sm:p-5`}>
                     <div className="flex items-center justify-between">
                       <h3 className="text-sm font-semibold text-white">
                         Travel Summary
@@ -717,7 +717,7 @@ const DashboardPage = () => {
                     </div>
                   </div>
 
-                  <div className={`${shellCard} p-5`}>
+                  <div className={`min-w-0 ${shellCard} p-4 sm:p-5`}>
                     <div className="flex items-center justify-between">
                       <h3 className="text-sm font-semibold text-white">
                         Recent Activity
@@ -750,12 +750,12 @@ const DashboardPage = () => {
                 </div>
               </div>
 
-              <div className="grid gap-4 lg:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                 <div
                   ref={(element) => {
                     sectionRefs.current.saved = element;
                   }}
-                  className={`${shellCard} p-5 ${
+                  className={`min-w-0 ${shellCard} p-4 sm:p-5 ${
                     activeSection === "saved" ? "ring-1 ring-[#75d780]/30" : ""
                   }`}
                 >
@@ -798,12 +798,15 @@ const DashboardPage = () => {
                   </div>
                 </div>
 
-                <div className={`${shellCard} p-5`}>
-                  <div className="flex items-center justify-between">
+                <div className={`min-w-0 ${shellCard} p-4 sm:p-5`}>
+                  <div className="flex items-center justify-between gap-2">
                     <h3 className="text-sm font-semibold text-white">
                       Recommended For You
                     </h3>
-                    <Link to="/guides" className="text-xs text-[#75d780]">
+                    <Link
+                      to="/guides"
+                      className="shrink-0 text-xs text-[#75d780]"
+                    >
                       View all
                     </Link>
                   </div>
@@ -818,7 +821,7 @@ const DashboardPage = () => {
                           <img
                             src={tour.images?.[0] || "/assets/feturedTour.avif"}
                             alt={tour.title}
-                            className="h-14 w-14 rounded-xl object-cover"
+                            className="h-14 w-14 shrink-0 rounded-xl object-cover"
                           />
                           <div className="min-w-0 flex-1">
                             <p className="truncate text-sm font-medium text-white">
@@ -828,7 +831,7 @@ const DashboardPage = () => {
                               <StarRating value={4.6} />
                             </div>
                           </div>
-                          <span className="text-sm font-semibold text-[#8ceb97]">
+                          <span className="shrink-0 text-sm font-semibold text-[#8ceb97]">
                             {formatCurrency(tour.pricePerPerson)}
                           </span>
                         </Link>
@@ -950,15 +953,15 @@ const DashboardPage = () => {
                 ref={(element) => {
                   sectionRefs.current.support = element;
                 }}
-                className={`grid gap-3 md:grid-cols-3 ${
+                className={`grid grid-cols-1 gap-3 md:grid-cols-3 ${
                   activeSection === "support"
                     ? "rounded-[22px] ring-1 ring-[#75d780]/30"
                     : ""
                 }`}
               >
-                <div className={`${shellCard} flex items-center gap-3 p-4`}>
-                  <ShieldCheck className="h-5 w-5 text-[#75d780]" />
-                  <div>
+                <div className={`min-w-0 ${shellCard} flex items-center gap-3 p-4`}>
+                  <ShieldCheck className="h-5 w-5 shrink-0 text-[#75d780]" />
+                  <div className="min-w-0">
                     <p className="text-sm font-medium text-white">
                       Verified Guides
                     </p>
@@ -967,9 +970,9 @@ const DashboardPage = () => {
                     </p>
                   </div>
                 </div>
-                <div className={`${shellCard} flex items-center gap-3 p-4`}>
-                  <Headphones className="h-5 w-5 text-[#75d780]" />
-                  <div>
+                <div className={`min-w-0 ${shellCard} flex items-center gap-3 p-4`}>
+                  <Headphones className="h-5 w-5 shrink-0 text-[#75d780]" />
+                  <div className="min-w-0">
                     <p className="text-sm font-medium text-white">
                       24/7 Support
                     </p>
@@ -978,9 +981,9 @@ const DashboardPage = () => {
                     </p>
                   </div>
                 </div>
-                <div className={`${shellCard} flex items-center gap-3 p-4`}>
-                  <CreditCard className="h-5 w-5 text-[#75d780]" />
-                  <div>
+                <div className={`min-w-0 ${shellCard} flex items-center gap-3 p-4`}>
+                  <CreditCard className="h-5 w-5 shrink-0 text-[#75d780]" />
+                  <div className="min-w-0">
                     <p className="text-sm font-medium text-white">
                       Secure Payments
                     </p>

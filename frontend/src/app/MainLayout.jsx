@@ -14,8 +14,8 @@ const MainLayout = () => {
   return (
     <div className="min-h-screen overflow-x-hidden bg-gradient-to-br from-[#0a0f1d] to-[#050a14]">
       <Navbar />
-      <main className="overflow-x-hidden px-3 pb-12 pt-20 sm:px-6 sm:pt-28 lg:px-8">
-        <div className="mx-auto max-w-7xl">
+      <main className="overflow-x-hidden px-3 pb-12 pt-24 sm:px-6 sm:pt-28 lg:px-8">
+        <div className="mx-auto w-full min-w-0 max-w-7xl">
           <Outlet />
         </div>
       </main>

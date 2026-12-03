@@ -169,9 +169,9 @@ const TourDetailsPage = () => {
           )}
         </div>
 
-        <div className="grid gap-8 xl:grid-cols-[1.2fr,0.8fr]">
+        <div className="grid grid-cols-1 gap-8 xl:grid-cols-[1.2fr,0.8fr]">
           {/* Left Column - Tour Info */}
-          <div className="space-y-6">
+          <div className="min-w-0 space-y-6">
             <div>
               <h1 className="font-display text-3xl font-bold text-white sm:text-4xl md:text-5xl">
                 {tour.title}
@@ -184,7 +184,7 @@ const TourDetailsPage = () => {
           </div>
 
           {/* Right Column - 3-Card Stack */}
-          <div className="space-y-6">
+          <div className="min-w-0 space-y-6">
             {/* Card 1: Host Info */}
             <div className="rounded-2xl border border-white/10 bg-gradient-to-br from-[#0f1625] to-[#0a1020] p-6 shadow-[0_20px_40px_-15px_rgba(0,0,0,0.5)] hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.6)] transition-shadow duration-300">
               <p className="text-xs font-semibold uppercase tracking-wider text-white/50">

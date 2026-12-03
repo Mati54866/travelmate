@@ -97,7 +97,7 @@ const GuideProfilePage = () => {
     <div className="space-y-8">
       {/* Main Profile Section */}
       <section className="rounded-2xl bg-[#0a1020] p-5 shadow-lg transition-all duration-300 sm:p-8">
-        <div className="grid gap-6 lg:gap-8 lg:grid-cols-[0.9fr,1.1fr] lg:items-center">
+        <div className="grid grid-cols-1 gap-6 lg:gap-8 lg:grid-cols-[0.9fr,1.1fr] lg:items-center">
           <UserAvatar
             user={guide.userId}
             alt={guide.userId?.name}
@@ -194,7 +194,7 @@ const GuideProfilePage = () => {
                   to={`/tours/${tours[0]._id}`}
                   className="group block overflow-hidden rounded-2xl bg-white/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
                 >
-                  <div className="grid md:grid-cols-[minmax(0,320px),1fr]">
+                  <div className="grid grid-cols-1 md:grid-cols-[minmax(0,320px),1fr]">
                     {/* Fixed height image container - consistent for all featured tours */}
                     <div className="relative h-64 md:h-72 w-full">
                       <img
@@ -211,7 +211,7 @@ const GuideProfilePage = () => {
                       )}
                     </div>
 
-                    <div className="p-6 flex flex-col justify-between">
+                    <div className="min-w-0 p-5 sm:p-6 flex flex-col justify-between">
                       <div>
                         {/* Badge tags - dynamic from tour categories or default */}
                         <div className="flex flex-wrap items-center gap-2 mb-3">

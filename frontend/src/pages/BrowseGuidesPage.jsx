@@ -129,12 +129,12 @@ const BrowseGuidesPage = () => {
   return (
     <div className="space-y-6">
       <section className="overflow-hidden rounded-[28px] bg-[#091325] shadow-[0_20px_60px_rgba(0,0,0,0.22)]">
-        <div className="grid gap-8 px-5 py-6 lg:grid-cols-[minmax(0,1.1fr)_360px] lg:px-6">
-          <div className="max-w-4xl">
+        <div className="grid grid-cols-1 gap-8 px-4 py-6 sm:px-5 lg:grid-cols-[minmax(0,1.1fr)_360px] lg:px-6">
+          <div className="min-w-0 max-w-4xl">
             <span className="inline-flex rounded-full bg-[#75d780]/12 px-4 py-2 text-xs font-bold uppercase tracking-[0.26em] text-[#75d780]">
               Browse Guides
             </span>
-            <h1 className="mt-5 max-w-3xl text-4xl font-semibold leading-tight text-white md:text-5xl">
+            <h1 className="mt-5 max-w-3xl text-3xl font-semibold leading-tight text-white sm:text-4xl md:text-5xl">
               Search guides by city, specialty, budget, and traveler ratings
             </h1>
             <p className="mt-4 max-w-2xl text-base text-white/52">

@@ -175,12 +175,12 @@ const AdminDashboardPage = () => {
   return (
     <div className="space-y-6">
       <section className="overflow-hidden rounded-[28px] bg-[#091325] shadow-[0_20px_60px_rgba(0,0,0,0.22)]">
-        <div className="grid gap-6 px-5 py-6 lg:grid-cols-[minmax(0,1fr)_280px] lg:px-6">
-          <div>
+        <div className="grid grid-cols-1 gap-6 px-4 py-6 sm:px-5 lg:grid-cols-[minmax(0,1fr)_280px] lg:px-6">
+          <div className="min-w-0">
             <span className="inline-flex rounded-full bg-[#75d780]/12 px-4 py-2 text-xs font-bold uppercase tracking-[0.24em] text-[#75d780]">
               Administration
             </span>
-            <h1 className="mt-5 text-4xl font-semibold leading-tight text-white md:text-5xl">
+            <h1 className="mt-5 text-3xl font-semibold leading-tight text-white sm:text-4xl md:text-5xl">
               System Overview
             </h1>
             <p className="mt-4 max-w-2xl text-base text-white/52">
@@ -241,7 +241,7 @@ const AdminDashboardPage = () => {
         />
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
         <EntityList
           title="Users"
           search={userSearch}
@@ -258,7 +258,7 @@ const AdminDashboardPage = () => {
                 <p className="truncate text-sm font-semibold text-white">
                   {item.name}
                 </p>
-                <p className="mt-1 text-sm text-white/48">{item.email}</p>
+                <p className="mt-1 truncate text-sm text-white/48">{item.email}</p>
                 <p className="mt-2 text-xs uppercase tracking-[0.22em] text-[#75d780]">
                   {item.role}
                 </p>
@@ -298,7 +298,7 @@ const AdminDashboardPage = () => {
                   <p className="truncate text-sm font-semibold text-white">
                     {guide.userId?.name || "Guide"}
                   </p>
-                  <p className="mt-1 text-sm text-white/48">
+                  <p className="mt-1 truncate text-sm text-white/48">
                     {guide.userId?.email}
                   </p>
                   <p className="mt-2 text-xs text-[#75d780]">
